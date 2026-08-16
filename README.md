@@ -4,6 +4,8 @@ A fully functional, runnable Spring Boot 2.7 application designed as a **Migrati
 
 This codebase intentionally incorporates architectural patterns, configurations, and external library integrations known to break upon upgrading to Spring Boot 3.x and Java 21.
 
+> 📖 **Comprehensive Architecture & Onboarding Handover:** See [HANDOVER.md](HANDOVER.md) for full Mermaid component and sequence diagrams, API catalog, entity relationship schemas, and local developer setup guide.
+
 ---
 
 ## 🛠 Tech Stack
