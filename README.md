@@ -45,44 +45,69 @@ This codebase intentionally incorporates architectural patterns, configurations,
 ├── README.md
 ├── test_endpoints.ps1
 └── src/
-    └── main/
-        ├── java/
-        │   └── com/example/orderms/
-        │       ├── OrderApplication.java
-        │       ├── autoconfigure/
-        │       │   ├── LegacyMetricsAutoConfiguration.java
-        │       │   └── LegacyMetricsService.java
-        │       ├── client/
-        │       │   ├── CustomClientErrorHandler.java
-        │       │   └── PaymentGatewayClient.java
-        │       ├── config/
-        │       │   ├── AppFeatureProperties.java
-        │       │   ├── RestTemplateConfig.java
-        │       │   └── SecurityConfig.java
-        │       ├── controller/
-        │       │   ├── GlobalExceptionHandler.java
-        │       │   └── OrderController.java
-        │       ├── domain/
-        │       │   ├── OrderEntity.java
-        │       │   └── OrderStatus.java
-        │       ├── dto/
-        │       │   ├── CreateOrderRequest.java
-        │       │   ├── OrderResponse.java
-        │       │   ├── PaymentRequest.java
-        │       │   └── PaymentResponse.java
-        │       ├── filter/
-        │       │   └── CorrelationIdFilter.java
-        │       ├── mapper/
-        │       │   └── OrderMapper.java
-        │       ├── repository/
-        │       │   └── OrderRepository.java
-        │       └── service/
-        │           ├── OrderService.java
-        │           └── OrderServiceImpl.java
-        └── resources/
-            ├── META-INF/
-            │   └── spring.factories
-            └── application.yml
+    ├── main/
+    │   ├── java/
+    │   │   └── com/example/orderms/
+    │   │       ├── OrderApplication.java
+    │   │       ├── autoconfigure/
+    │   │       │   ├── LegacyMetricsAutoConfiguration.java
+    │   │       │   └── LegacyMetricsService.java
+    │   │       ├── client/
+    │   │       │   ├── CustomClientErrorHandler.java
+    │   │       │   └── PaymentGatewayClient.java
+    │   │       ├── config/
+    │   │       │   ├── AppFeatureProperties.java
+    │   │       │   ├── RestTemplateConfig.java
+    │   │       │   └── SecurityConfig.java
+    │   │       ├── controller/
+    │   │       │   ├── GlobalExceptionHandler.java
+    │   │       │   └── OrderController.java
+    │   │       ├── domain/
+    │   │       │   ├── OrderEntity.java
+    │   │       │   └── OrderStatus.java
+    │   │       ├── dto/
+    │   │       │   ├── CreateOrderRequest.java
+    │   │       │   ├── OrderResponse.java
+    │   │       │   ├── PaymentRequest.java
+    │   │       │   └── PaymentResponse.java
+    │   │       ├── filter/
+    │   │       │   └── CorrelationIdFilter.java
+    │   │       ├── mapper/
+    │   │       │   └── OrderMapper.java
+    │   │       ├── repository/
+    │   │       │   └── OrderRepository.java
+    │   │       └── service/
+    │   │           ├── OrderService.java
+    │   │           └── OrderServiceImpl.java
+    │   └── resources/
+    │       ├── META-INF/
+    │       │   └── spring.factories
+    │       └── application.yml
+    └── test/
+        └── java/
+            └── com/example/orderms/
+                ├── OrderApplicationTest.java
+                ├── autoconfigure/
+                │   ├── LegacyMetricsAutoConfigurationTest.java
+                │   └── LegacyMetricsServiceTest.java
+                ├── client/
+                │   ├── CustomClientErrorHandlerTest.java
+                │   └── PaymentGatewayClientTest.java
+                ├── config/
+                │   ├── AppFeaturePropertiesTest.java
+                │   ├── RestTemplateConfigTest.java
+                │   └── SecurityConfigTest.java
+                ├── controller/
+                │   ├── GlobalExceptionHandlerTest.java
+                │   └── OrderControllerTest.java
+                ├── domain/
+                │   └── OrderEntityTest.java
+                ├── dto/
+                │   └── DtoAndMapperTest.java
+                ├── filter/
+                │   └── CorrelationIdFilterTest.java
+                └── service/
+                    └── OrderServiceImplTest.java
 ```
 
 ---
@@ -108,6 +133,30 @@ java -jar target/order-payment-service-1.0.0-SNAPSHOT.jar
 ```
 
 The application will start on port `8080`.
+
+---
+
+## 🧪 Testing & Code Coverage
+
+### 1. Run Unit Tests (JUnit 5 & Mockito)
+Execute the complete unit test suite located under `src/test/java/`:
+```bash
+mvn clean test
+```
+
+### 2. Generate JaCoCo Coverage Report
+Generate the code coverage report (target: >= 80% coverage):
+```bash
+mvn jacoco:report
+```
+The HTML coverage report will be available at: `target/site/jacoco/index.html`.
+
+### 3. Automated End-to-End Endpoint Verification Script
+An automated PowerShell script is included to test and verify running application endpoints, security, correlation headers, database operations, and payment gateway calls:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\test_endpoints.ps1
+```
 
 ---
 
@@ -165,13 +214,3 @@ The application will start on port `8080`.
   ```bash
   curl -u user:user123 -X POST http://localhost:8080/api/orders/1/pay
   ```
-
----
-
-## 🧪 Automated Verification Script
-
-An automated PowerShell script is included to test and verify all endpoints, security, correlation headers, database operations, and payment gateway calls:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\test_endpoints.ps1
-```

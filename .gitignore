@@ -1,0 +1,92 @@
+# =========================================================================
+# Maven & Build Output
+# =========================================================================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# =========================================================================
+# Compiled Class files & Packaging
+# =========================================================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# =========================================================================
+# JaCoCo & Code Coverage
+# =========================================================================
+*.exec
+*.exec.tmp
+target/site/jacoco/
+target/jacoco.exec
+
+# =========================================================================
+# Logging & Runtime Dumps
+# =========================================================================
+*.log
+logs/
+*.dump
+*.dumpstream
+
+# =========================================================================
+# IntelliJ IDEA
+# =========================================================================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# =========================================================================
+# Eclipse IDE
+# =========================================================================
+.apt_generated
+.apt_generated_test
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+bin/
+
+# =========================================================================
+# Visual Studio Code
+# =========================================================================
+.vscode/
+*.code-workspace
+
+# =========================================================================
+# Operating System & Environment Specific
+# =========================================================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Temporary files
+*.swp
+*.swo
+*~
