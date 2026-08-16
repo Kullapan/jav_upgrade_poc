@@ -3,6 +3,7 @@ package com.example.orderms.controller;
 import com.example.orderms.dto.CreateOrderRequest;
 import com.example.orderms.dto.OrderResponse;
 import com.example.orderms.service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -16,15 +17,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.validation.Valid;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Breaking Point 4: Parameter Name Reflection & Path Matching.
- * Omitting explicit `name` or `value` attributes in @PathVariable and @RequestParam
- * breaks in Spring Framework 6.0 / Spring Boot 3 unless compiled with javac `-parameters` flag.
+ * Modernized OrderController with Jakarta Validation and parameter name reflection.
  */
 @Slf4j
 @RestController
@@ -46,7 +44,7 @@ public class OrderController {
     }
 
     /**
-     * Parameter name reflection test: @PathVariable Long id (no explicit name attribute)
+     * Parameter name reflection test: @PathVariable Long id (compiled with javac -parameters)
      */
     @GetMapping("/orders/{id}")
     public ResponseEntity<OrderResponse> getOrderById(@PathVariable Long id) {
@@ -54,7 +52,7 @@ public class OrderController {
     }
 
     /**
-     * Parameter name reflection test: @RequestParam String status, @RequestParam String email (no explicit name attributes)
+     * Parameter name reflection test: @RequestParam String status, @RequestParam String email
      */
     @GetMapping("/orders")
     public ResponseEntity<List<OrderResponse>> getOrders(

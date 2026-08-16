@@ -8,11 +8,13 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.ClientHttpResponse;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -88,5 +90,20 @@ class CustomClientErrorHandlerTest {
         assertThatThrownBy(() -> sut.handleError(response))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Payment Gateway Error: 400 BAD_REQUEST - Bad Request");
+    }
+
+    @Test
+    @DisplayName("Given error ClientHttpResponse with URI and HttpMethod when handleError then delegate and throw RuntimeException")
+    void givenErrorResponseWithUriAndMethod_whenHandleError_thenExtractBodyAndThrowException() throws IOException {
+        // Arrange
+        String responseBody = "{\"error\":\"server_error\"}";
+        given(response.getStatusCode()).willReturn(HttpStatus.INTERNAL_SERVER_ERROR);
+        given(response.getStatusText()).willReturn("Internal Server Error");
+        given(response.getBody()).willReturn(new ByteArrayInputStream(responseBody.getBytes(StandardCharsets.UTF_8)));
+
+        // Act & Assert
+        assertThatThrownBy(() -> sut.handleError(URI.create("https://example.com/api"), HttpMethod.POST, response))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessage("Payment Gateway Error: 500 INTERNAL_SERVER_ERROR - Internal Server Error");
     }
 }

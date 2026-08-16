@@ -33,7 +33,7 @@ management:
 
 app:
   feature:
-    payment-gateway-url: https://httpbin.org/post
+    payment-gateway-url: http://localhost:8080/api/public/mock-payment-gateway
     connect-timeout-ms: 5000
     read-timeout-ms: 5000
     enable-legacy-metrics: true

@@ -1,21 +1,20 @@
 package com.example.orderms.filter;
 
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.MDC;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.UUID;
 
 /**
- * Breaking Point 2: Custom Web Filter using javax.servlet.* APIs.
- * In Spring Boot 3.x / Jakarta EE 9+, this must be migrated to jakarta.servlet.*.
+ * Modernized CorrelationIdFilter using jakarta.servlet APIs.
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)

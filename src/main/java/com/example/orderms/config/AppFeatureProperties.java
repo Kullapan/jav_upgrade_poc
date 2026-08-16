@@ -1,13 +1,10 @@
 package com.example.orderms.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.ConstructorBinding;
 
 /**
- * Breaking Point 6: Class-level @ConstructorBinding is deprecated/removed in Spring Boot 3.x
- * in favor of constructor-level @ConstructorBinding or implicit single-constructor binding.
+ * Modernized AppFeatureProperties using Spring Boot 3+ implicit constructor binding.
  */
-@ConstructorBinding
 @ConfigurationProperties(prefix = "app.feature")
 public class AppFeatureProperties {
 

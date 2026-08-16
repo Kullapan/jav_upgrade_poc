@@ -1,30 +1,27 @@
 package com.example.orderms.domain;
 
-import com.vladmihalcea.hibernate.type.json.JsonStringType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.Type;
-import org.hibernate.annotations.TypeDef;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.PrePersist;
-import javax.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * Breaking Point 2: javax.persistence.* package (requires migration to jakarta.persistence.* in Spring Boot 3).
- * Breaking Point 5: Hibernate 5 @TypeDef and @Type with Vladmihalcea hibernate-types-52
- * (removed/deprecated in Hibernate 6 / Spring Boot 3).
+ * Modernized OrderEntity using Jakarta Persistence and Hibernate 6 native JSON support.
  */
 @Getter
 @Setter
@@ -33,7 +30,6 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Entity
 @Table(name = "orders")
-@TypeDef(name = "json", typeClass = JsonStringType.class)
 public class OrderEntity {
 
     @Id
@@ -53,7 +49,7 @@ public class OrderEntity {
     @Column(name = "status", nullable = false)
     private OrderStatus status;
 
-    @Type(type = "json")
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "metadata", columnDefinition = "json")
     private String metadata;
 

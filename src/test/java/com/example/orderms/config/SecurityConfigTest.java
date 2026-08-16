@@ -2,20 +2,26 @@ package com.example.orderms.config;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.context.support.StaticApplicationContext;
-import org.springframework.security.config.annotation.ObjectPostProcessor;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.boot.autoconfigure.AutoConfigurations;
+import org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration;
+import org.springframework.boot.security.autoconfigure.web.servlet.ServletWebSecurityAutoConfiguration;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
-import java.util.HashMap;
-import java.util.Map;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.SecurityFilterChain;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatCode;
 
 @DisplayName("SecurityConfig Unit Tests")
 class SecurityConfigTest {
+
+    private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
+            .withConfiguration(AutoConfigurations.of(
+                    SecurityAutoConfiguration.class,
+                    ServletWebSecurityAutoConfiguration.class,
+                    SecurityConfig.class
+            ));
 
     @Test
     @DisplayName("When passwordEncoder bean initialized then return valid BCryptPasswordEncoder")
@@ -35,47 +41,36 @@ class SecurityConfigTest {
     }
 
     @Test
-    @DisplayName("When configure HttpSecurity then configure security filters without error")
-    void whenConfigureHttpSecurity_thenConfigureSuccessfully() {
+    @DisplayName("When userDetailsService bean initialized then register user and admin with encoded passwords")
+    void whenUserDetailsService_thenRegisterUsersSuccessfully() {
         // Arrange
         SecurityConfig config = new SecurityConfig();
-        ObjectPostProcessor<Object> objectPostProcessor = new ObjectPostProcessor<Object>() {
-            @Override
-            public <O> O postProcess(O object) {
-                return object;
-            }
-        };
-        AuthenticationManagerBuilder authBuilder = new AuthenticationManagerBuilder(objectPostProcessor);
-        
-        StaticApplicationContext context = new StaticApplicationContext();
-        context.refresh();
+        PasswordEncoder encoder = config.passwordEncoder();
 
-        Map<Class<?>, Object> sharedObjects = new HashMap<>();
-        sharedObjects.put(ObjectPostProcessor.class, objectPostProcessor);
-        sharedObjects.put(AuthenticationManagerBuilder.class, authBuilder);
-        sharedObjects.put(org.springframework.context.ApplicationContext.class, context);
+        // Act
+        InMemoryUserDetailsManager userDetailsService = config.userDetailsService(encoder);
 
-        HttpSecurity http = new HttpSecurity(objectPostProcessor, authBuilder, sharedObjects);
+        // Assert
+        assertThat(userDetailsService).isNotNull();
 
-        // Act & Assert
-        assertThatCode(() -> config.configure(http)).doesNotThrowAnyException();
-        context.close();
+        UserDetails user = userDetailsService.loadUserByUsername("user");
+        assertThat(user).isNotNull();
+        assertThat(encoder.matches("user123", user.getPassword())).isTrue();
+        assertThat(user.getAuthorities()).anyMatch(a -> a.getAuthority().equals("ROLE_USER"));
+
+        UserDetails admin = userDetailsService.loadUserByUsername("admin");
+        assertThat(admin).isNotNull();
+        assertThat(encoder.matches("admin123", admin.getPassword())).isTrue();
+        assertThat(admin.getAuthorities()).anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
 
     @Test
-    @DisplayName("When configure AuthenticationManagerBuilder then register in-memory users")
-    void whenConfigureAuthenticationManagerBuilder_thenRegisterUsersSuccessfully() {
-        // Arrange
-        SecurityConfig config = new SecurityConfig();
-        ObjectPostProcessor<Object> objectPostProcessor = new ObjectPostProcessor<Object>() {
-            @Override
-            public <O> O postProcess(O object) {
-                return object;
-            }
-        };
-        AuthenticationManagerBuilder auth = new AuthenticationManagerBuilder(objectPostProcessor);
-
-        // Act & Assert
-        assertThatCode(() -> config.configure(auth)).doesNotThrowAnyException();
+    @DisplayName("When application context loaded then SecurityFilterChain bean is created and configured")
+    void whenContextLoaded_thenSecurityFilterChainIsRegistered() {
+        contextRunner.run(context -> {
+            assertThat(context).hasSingleBean(SecurityFilterChain.class);
+            assertThat(context).hasSingleBean(PasswordEncoder.class);
+            assertThat(context).hasSingleBean(InMemoryUserDetailsManager.class);
+        });
     }
 }
